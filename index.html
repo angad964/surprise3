@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday ❤️</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      color: #b83a1a;
+      min-height: 100vh;
+    }
+    header { text-align: center; padding: 40px 20px; }
+    header h1 { font-size: 2.8rem; margin-bottom: 10px; }
+    header p { font-size: 1.2rem; }
+
+    section { padding: 30px 20px; max-width: 900px; margin: auto; }
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 25px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    }
+    .card h2 { text-align: center; margin-top: 0; }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+    }
+    .gallery img {
+      width: 100%; height: 200px; object-fit: cover; border-radius: 15px;
+    }
+    #popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+    #popup img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(255,255,255,0.3);
+    animation: zoomIn 0.3s ease;
+}
+    @keyframes zoomIn {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+    /* Memory Game */
+    .game-info { text-align: center; margin-bottom: 10px; font-size: 1.1rem; }
+    .memory-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 12px; max-width: 400px; margin: 0 auto;
+    }
+    .card-tile {
+      background: rgba(255,255,255,0.3);
+      border-radius: 15px; height: 80px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; cursor: pointer; user-select: none;
+    }
+    .card-tile.matched { background: rgba(255,255,255,0.6); cursor: default; }
+
+    .btn {
+      display: block; margin: 15px auto 0; padding: 10px 22px;
+      border-radius: 25px; border: none; background: #ff4d6d;
+      color: #fff; font-size: 1rem; cursor: pointer;
+    }
+
+    /* Hidden Love Note */
+    #love-note {
+      display: none;
+      animation: fadeIn 1s ease forwards;
+      text-align: center;
+    }
+    #love-note p { font-size: 1.15rem; line-height: 1.7; }
+    @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+    footer { text-align: center; padding: 20px; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Happy Birthday ❤️</h1>
+  <p>A little surprise made just for you 🎉</p>
+</header>
+
+<section>
+  <div class="card">
+    <h2>A Little Message</h2>
+    <p style="text-align:center; line-height:1.6;">
+      Happy Birthday 💕<br>
+      You make everything brighter just by being you.
+      I hope this small website brings a big smile to your face ✨
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Your fav memories! 📸</h2>
+    <div class="gallery">
+      <img src="PIW1.jpeg" onclick="openPopup(this.src)">
+      <img src="PIW2.jpeg" onclick="openPopup(this.src)">
+      <img src="PIW3.jpeg" onclick="openPopup(this.src)">
+      <img src="PIW5.jpeg" onclick="openPopup(this.src)"> 
+      <img src="PIW6.jpeg" onclick="openPopup(this.src)">
+    </div>
+  </div>
+  <!--POPUP-->
+  <div id="popup" onclick="closePopup()">
+    <img id="popup-img">
+  </div>
+
+  <div class="card">
+    <h2>Mini Game: Memory Match 🧠💖</h2>
+    <p class="game-info">Match all the pairs to unlock something special 😉</p>
+    <div class="memory-grid" id="grid"></div>
+    <button class="btn" onclick="startGame()">Restart Game</button>
+  </div>
+
+  <div class="card" id="love-note">
+    <h2>For You 💌</h2>
+    <p>
+      You did it 💕<br><br>
+      Congrats Ms Birthday girl, you unlocked the secret message! Well i just want to wish you a veryy happy birthday, ik you'll have exams and we may not get time, but that won't stop me from being one step further heheh. Also don't worry, i created this well before my exams started so i haven't missed out on anything. I hope you like this birthday gift, you can open it anytime and anywhere. So Happy Birthday Ms Birthday girl, keep smiling and keep being happy, always like it when you be yourself every singlee timee. Love you babe ! 💖
+    </p>
+  </div>
+</section>
+
+<footer>
+  Made by Andrew Watson
+</footer>
+
+<script>
+  const emojis = ['💖','💖','🌸','🌸','🎂','🎂','✨','✨'];
+  let first = null; let lock = false; let matches = 0;
+
+    function openPopup(src) {
+    document.getElementById('popup-img').src = src;
+    document.getElementById('popup').style.display = 'flex';
+  }
+
+  function closePopup() {
+    document.getElementById('popup').style.display = 'none';
+  }
+
+  function shuffle(arr) { return arr.sort(() => Math.random() - 0.5); }
+
+  function startGame() {
+    const grid = document.getElementById('grid');
+    const note = document.getElementById('love-note');
+    note.style.display = 'none';
+    grid.innerHTML = '';
+    first = null; lock = false; matches = 0;
+
+    shuffle([...emojis]).forEach(symbol => {
+      const tile = document.createElement('div');
+      tile.className = 'card-tile'; tile.textContent = '❔';
+      tile.dataset.symbol = symbol;
+
+      tile.onclick = () => {
+        if (lock || tile.classList.contains('matched') || tile === first) return;
+        tile.textContent = symbol;
+
+        if (!first) {
+          first = tile;
+        } else {
+          lock = true;
+          if (first.dataset.symbol === symbol) {
+            first.classList.add('matched'); tile.classList.add('matched');
+            matches++; first = null; lock = false;
+            if (matches === emojis.length / 2) {
+              setTimeout(() => { note.style.display = 'block'; note.scrollIntoView({ behavior: 'smooth' }); }, 400);
+            }
+          } else {
+            setTimeout(() => {
+              first.textContent = '❔'; tile.textContent = '❔';
+              first = null; lock = false;
+            }, 700);
+          }
+        }
+      };
+      grid.appendChild(tile);
+    });
+  }
+
+  startGame();
+</script>
+
+</body>
+</html>
